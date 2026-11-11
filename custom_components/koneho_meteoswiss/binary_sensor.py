@@ -47,7 +47,7 @@ class MeteoSwissWarningsSensor(
     _attr_icon = "mdi:alert"
     # The full warning records live in the attributes; keep them out
     # of the recorder so long warning texts don't bloat the database.
-    _entity_component_unrecorded_attributes = MATCH_ALL
+    _unrecorded_attributes = frozenset({MATCH_ALL})
 
     def __init__(self, coordinator: MeteoSwissCoordinator, entry: ConfigEntry) -> None:
         super().__init__(coordinator)
