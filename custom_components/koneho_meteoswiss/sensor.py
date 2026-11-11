@@ -329,7 +329,7 @@ class MeteoSwissPlaceSensor(_BaseSensor):
         if description.key == "warnings_summary":
             # The summary carries the full warning records as
             # attributes; keep those out of the recorder.
-            self._entity_component_unrecorded_attributes = MATCH_ALL
+            self._unrecorded_attributes = frozenset({MATCH_ALL})
 
     @property
     def native_value(self) -> Any:
@@ -559,7 +559,7 @@ class _WarningRankSensorBase(_BaseSensor):
     the recorder — warning texts and HTML are heavy and change rarely.
     """
 
-    _entity_component_unrecorded_attributes = MATCH_ALL
+    _unrecorded_attributes = frozenset({MATCH_ALL})
 
     def __init__(
         self,
@@ -718,7 +718,7 @@ class MeteoSwissPollenSensor(_BaseSensor):
             self._attr_options = list(POLLEN_LEVELS)
             # The level sensor carries the raw concentration as an
             # attribute; keep it out of the recorder.
-            self._entity_component_unrecorded_attributes = MATCH_ALL
+            self._unrecorded_attributes = frozenset({MATCH_ALL})
         self.entity_description = description
         self._attr_unique_id = f"{entry.unique_id or entry.entry_id}_{description.key}"
 
